@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your AI IQ — Find out how good you actually are at AI</title>
+  <meta name="description" content="10 real-world scenarios. Find out your AI IQ score and see exactly where you're leaving capability on the table." />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0c0e;
+      --surface: #141418;
+      --surface2: #1c1c22;
+      --border: rgba(255,255,255,0.07);
+      --border-hover: rgba(255,255,255,0.14);
+      --accent: #e8ff47;
+      --accent-dark: #b8cc1a;
+      --accent-dim: rgba(232,255,71,0.08);
+      --text: #f5f4ee;
+      --text-muted: #7a7870;
+      --text-dim: #3a3a3a;
+      --success: #4ade80;
+      --success-bg: rgba(74,222,128,0.08);
+      --danger: #ff6b6b;
+      --danger-bg: rgba(255,107,107,0.08);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    .page { width: 100%; max-width: 680px; padding: 0 1.25rem 4rem; position: relative; }
+
+    .screen { display: none; animation: rise 0.4s cubic-bezier(0.16,1,0.3,1); }
+    .screen.active { display: block; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 0 0;
+      margin-bottom: 3rem;
+    }
+
+    .logo { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.05em; color: var(--text); }
+    .logo span { color: var(--accent); }
+
+    .intro-hero { padding: 2rem 0 3rem; }
+
+    .intro-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(232,255,71,0.15);
+      border-radius: 2px;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    .intro-kicker-dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(72px, 16vw, 120px);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    h1 .accent-line { color: var(--accent); display: block; }
+
+    .intro-body {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-weight: 300;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+
+    .intro-body strong { color: var(--text); font-weight: 500; }
+
+    .stat-strip {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-item { flex: 1; padding: 1rem; text-align: center; border-right: 1px solid var(--border); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: var(--font-display); font-size: 32px; letter-spacing: 0.05em; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+    .btn-main {
+      display: block; width: 100%; padding: 18px 24px;
+      background: var(--accent); color: #0c0c0e; border: none; border-radius: 3px;
+      font-family: var(--font-display); font-size: 22px; letter-spacing: 0.08em;
+      cursor: pointer; transition: background 0.15s, transform 0.1s; text-align: center;
+    }
+    .btn-main:hover { background: #f0ff6a; transform: translateY(-1px); }
+    .btn-main:active { transform: scale(0.99); }
+    .btn-main:disabled { background: var(--surface2); color: var(--text-muted); cursor: default; transform: none; }
+
+    .btn-ghost {
+      display: block; width: 100%; padding: 15px 24px;
+      background: transparent; color: var(--text-muted);
+      border: 1px solid var(--border); border-radius: 3px;
+      font-family: var(--font-body); font-size: 15px;
+      cursor: pointer; margin-top: 10px; transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--border-hover); color: var(--text); }
+
+    .err { font-size: 13px; color: var(--danger); text-align: center; margin-top: 12px; min-height: 16px; }
+
+    .loader-wrap { text-align: center; padding: 6rem 1rem; }
+    .spinner {
+      width: 40px; height: 40px;
+      border: 2px solid var(--surface2); border-top-color: var(--accent);
+      border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto 1.5rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-label { font-family: var(--font-display); font-size: 28px; letter-spacing: 0.08em; color: var(--text); margin-bottom: 0.5rem; }
+    .loader-sub { font-size: 14px; color: var(--text-muted); font-weight: 300; }
+
+    .q-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-top: 2rem; }
+    .q-type-tag {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(232,255,71,0.12);
+      padding: 4px 12px; border-radius: 2px;
+    }
+    .q-num { font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+
+    .prog-track { height: 2px; background: var(--surface2); margin-bottom: 2.5rem; border-radius: 1px; }
+    .prog-fill { height: 2px; background: var(--accent); border-radius: 1px; transition: width 0.5s cubic-bezier(0.16,1,0.3,1); }
+
+    .q-scenario { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; font-weight: 500; }
+    .q-text { font-size: 20px; font-weight: 400; line-height: 1.5; color: var(--text); margin-bottom: 2rem; }
+    .q-context {
+      background: var(--surface); border-left: 2px solid var(--accent);
+      padding: 12px 16px; border-radius: 0 3px 3px 0;
+      font-size: 14px; color: var(--text-muted); font-style: italic;
+      margin-bottom: 1.5rem; line-height: 1.6; font-weight: 300;
+    }
+
+    .opts { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.25rem; }
+    .opt {
+      padding: 14px 18px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 3px; color: var(--text); font-size: 15px; font-family: var(--font-body);
+      font-weight: 300; cursor: pointer; text-align: left; line-height: 1.5;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--border-hover); background: var(--surface2); }
+    .opt.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .opt.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+    .feedback-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+      padding: 14px 18px; font-size: 14px; color: var(--text-muted); font-weight: 300;
+      line-height: 1.65; margin-bottom: 1.25rem; min-height: 20px;
+    }
+    .feedback-box.visible { border-color: rgba(232,255,71,0.15); }
+
+    .next-row { display: flex; justify-content: flex-end; }
+    .btn-next {
+      padding: 12px 32px; background: var(--accent); color: #0c0c0e; border: none;
+      border-radius: 3px; font-family: var(--font-display); font-size: 18px;
+      letter-spacing: 0.06em; cursor: pointer; transition: background 0.12s, opacity 0.12s;
+    }
+    .btn-next:disabled { opacity: 0.2; cursor: default; }
+    .btn-next:hover:not(:disabled) { background: #f0ff6a; }
+
+    .gate-wrap { padding: 3rem 0; text-align: center; }
+    .gate-score-preview {
+      font-family: var(--font-display); font-size: 100px; letter-spacing: 0.05em;
+      color: var(--surface2); line-height: 1; margin-bottom: 1.5rem;
+      user-select: none; filter: blur(8px);
+    }
+    .gate-headline { font-family: var(--font-display); font-size: 38px; letter-spacing: 0.04em; margin-bottom: 0.75rem; }
+    .gate-sub { font-size: 16px; color: var(--text-muted); font-weight: 300; line-height: 1.65; margin-bottom: 2rem; max-width: 420px; margin-left: auto; margin-right: auto; }
+
+    .email-form { display: flex; gap: 10px; max-width: 440px; margin: 0 auto 1rem; }
+    .email-input {
+      flex: 1; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 3px; color: var(--text); font-size: 15px; font-family: var(--font-body);
+      outline: none; transition: border-color 0.12s;
+    }
+    .email-input:focus { border-color: var(--accent); }
+    .email-input::placeholder { color: var(--text-dim); }
+
+    .btn-reveal {
+      padding: 14px 24px; background: var(--accent); color: #0c0c0e; border: none;
+      border-radius: 3px; font-family: var(--font-display); font-size: 18px;
+      letter-spacing: 0.06em; cursor: pointer; white-space: nowrap; transition: background 0.12s;
+    }
+    .btn-reveal:hover { background: #f0ff6a; }
+    .gate-fine-print { font-size: 12px; color: var(--text-dim); margin-top: 8px; }
+
+    .result-wrap { padding: 2rem 0; }
+    .result-header {
+      display: flex; align-items: flex-end; gap: 1.5rem;
+      margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border);
+    }
+    .result-score-big { font-family: var(--font-display); font-size: clamp(80px, 18vw, 130px); letter-spacing: 0.02em; color: var(--accent); line-height: 1; }
+    .result-meta { flex: 1; }
+    .result-label { font-family: var(--font-display); font-size: 32px; letter-spacing: 0.04em; margin-bottom: 0.4rem; line-height: 1.1; }
+    .result-tagline { font-size: 15px; color: var(--text-muted); font-weight: 300; line-height: 1.6; }
+
+    .breakdown-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; margin-bottom: 1.5rem; }
+    .breakdown-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 12px 6px; text-align: center; }
+    .breakdown-n { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.04em; color: var(--text); line-height: 1; }
+    .breakdown-l { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+    .ai-analysis-card { background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+    .ai-analysis-label { font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .ai-analysis-text { font-size: 15px; color: var(--text-muted); font-weight: 300; line-height: 1.75; }
+
+    .cta-card {
+      background: var(--accent); border-radius: 3px; padding: 1.75rem 1.5rem;
+      margin-bottom: 1rem; position: relative; overflow: hidden;
+    }
+    .cta-card::before {
+      content: 'CORTEX';
+      position: absolute; right: -10px; top: 50%; transform: translateY(-50%);
+      font-family: var(--font-display); font-size: 80px; letter-spacing: 0.04em;
+      color: rgba(0,0,0,0.06); pointer-events: none; user-select: none;
+    }
+    .cta-label { font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(0,0,0,0.5); margin-bottom: 8px; }
+    .cta-headline { font-family: var(--font-display); font-size: 28px; letter-spacing: 0.04em; color: #0c0c0e; margin-bottom: 8px; line-height: 1.1; }
+    .cta-body { font-size: 14px; color: rgba(0,0,0,0.6); font-weight: 300; line-height: 1.6; margin-bottom: 1.25rem; max-width: 380px; }
+    .btn-cta {
+      display: inline-block; padding: 12px 24px; background: #0c0c0e; color: var(--accent);
+      border: none; border-radius: 3px; font-family: var(--font-display); font-size: 16px;
+      letter-spacing: 0.06em; cursor: pointer; transition: opacity 0.12s; text-decoration: none;
+    }
+    .btn-cta:hover { opacity: 0.85; }
+
+    .share-section { margin-bottom: 1.5rem; }
+    .share-label { font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+    .share-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-bottom: 8px; }
+    .btn-share-social {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 16px; border-radius: 3px; border: 1px solid var(--border);
+      font-family: var(--font-display); font-size: 18px; letter-spacing: 0.06em;
+      cursor: pointer; transition: all 0.15s; text-decoration: none; color: var(--text);
+      background: var(--surface);
+    }
+    .btn-share-social:hover { transform: translateY(-2px); border-color: var(--border-hover); }
+    .btn-share-social svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .btn-share-social.linkedin { border-color: rgba(10,102,194,0.4); }
+    .btn-share-social.linkedin:hover { background: rgba(10,102,194,0.12); border-color: rgba(10,102,194,0.7); }
+    .btn-share-social.tiktok { border-color: rgba(255,0,80,0.4); }
+    .btn-share-social.tiktok:hover { background: rgba(255,0,80,0.08); border-color: rgba(255,0,80,0.7); }
+    .btn-share-social.facebook { border-color: rgba(24,119,242,0.4); }
+    .btn-share-social.facebook:hover { background: rgba(24,119,242,0.08); border-color: rgba(24,119,242,0.7); }
+    .btn-share-social.instagram { border-color: rgba(225,48,108,0.4); }
+    .btn-share-social.instagram:hover { background: rgba(225,48,108,0.08); border-color: rgba(225,48,108,0.7); }
+    .btn-copy-result {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 14px; background: var(--accent); color: #0c0c0e;
+      border: none; border-radius: 3px; font-family: var(--font-display); font-size: 20px;
+      letter-spacing: 0.06em; cursor: pointer; margin-bottom: 8px; transition: background 0.15s;
+    }
+    .btn-copy-result:hover { background: #f0ff6a; }
+    .btn-retake {
+      width: 100%; padding: 13px; background: transparent; color: var(--text-muted);
+      border: 1px solid var(--border); border-radius: 3px; font-family: var(--font-body);
+      font-size: 15px; cursor: pointer; transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-retake:hover { border-color: var(--border-hover); color: var(--text); }
+    .copy-confirm { font-size: 13px; color: var(--success); min-height: 18px; text-align: center; margin-bottom: 8px; }
+
+    @media (max-width: 520px) {
+      h1 { font-size: 64px; }
+      .result-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .result-score-big { font-size: 80px; }
+      .breakdown-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .email-form { flex-direction: column; }
+      .share-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <div class="logo">YOUR <span>AI</span> IQ</div>
+  </div>
+
+  <!-- INTRO -->
+  <div id="s-intro" class="screen active">
+    <div class="intro-hero">
+      <div class="intro-kicker">
+        <div class="intro-kicker-dot"></div>
+        Live AI-scored test
+      </div>
+      <h1>FIND<br>YOUR<br><span class="accent-line">AI IQ.</span></h1>
+      <p class="intro-body">
+        Most people <strong>think</strong> they use AI well.<br>
+        Most people are wrong.<br><br>
+        10 real-world scenarios. No trivia. No theory.
+        Just practical situations that show exactly where you're sharp — and where you're leaving serious capability on the table.
+      </p>
+      <div class="stat-strip">
+        <div class="stat-item"><div class="stat-num">10</div><div class="stat-label">Scenarios</div></div>
+        <div class="stat-item"><div class="stat-num">~4</div><div class="stat-label">Minutes</div></div>
+        <div class="stat-item"><div class="stat-num">AI</div><div class="stat-label">Scored live</div></div>
+      </div>
+      <button class="btn-main" onclick="startTest()">Take the test — it's free</button>
+      <div class="err" id="intro-err"></div>
+    </div>
+  </div>
+
+  <!-- GENERATING -->
+  <div id="s-generating" class="screen">
+    <div class="loader-wrap">
+      <div class="spinner"></div>
+      <div class="loader-label" id="gen-label">BUILDING YOUR TEST</div>
+      <div class="loader-sub" id="gen-sub">Generating your scenarios...</div>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="s-question" class="screen">
+    <div class="q-topbar">
+      <span class="q-type-tag" id="q-tag">Prompting</span>
+      <span class="q-num" id="q-num">01 / 10</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    <div class="q-scenario" id="q-scenario"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="q-context" id="q-context" style="display:none;"></div>
+    <div class="opts" id="q-opts"></div>
+    <div class="feedback-box" id="q-feedback"></div>
+    <div class="next-row">
+      <button class="btn-next" id="next-btn" onclick="nextQ()" disabled>NEXT →</button>
+    </div>
+  </div>
+
+  <!-- EMAIL GATE -->
+  <div id="s-gate" class="screen">
+    <div class="gate-wrap">
+      <div class="gate-score-preview" id="gate-preview">74</div>
+      <div class="gate-headline">YOUR SCORE IS READY</div>
+      <p class="gate-sub">Enter your email to unlock your AI IQ score, full skill breakdown, and your personalized AI analysis.</p>
+      <div class="email-form">
+        <input type="email" class="email-input" id="email-input" placeholder="your@email.com" />
+        <button class="btn-reveal" onclick="submitEmail()">REVEAL →</button>
+      </div>
+      <div class="gate-fine-print">No spam. Just your results and occasionally something worth reading.</div>
+      <div class="err" id="gate-err"></div>
+    </div>
+  </div>
+
+  <!-- SCORING -->
+  <div id="s-scoring" class="screen">
+    <div class="loader-wrap">
+      <div class="spinner"></div>
+      <div class="loader-label" id="score-label">ANALYZING</div>
+      <div class="loader-sub" id="score-sub">Reading your answers...</div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="s-result" class="screen">
+    <div class="result-wrap">
+      <div class="result-header">
+        <div class="result-score-big" id="r-score">—</div>
+        <div class="result-meta">
+          <div class="result-label" id="r-label">—</div>
+          <div class="result-tagline" id="r-tagline">—</div>
+        </div>
+      </div>
+      <div class="breakdown-grid" id="r-breakdown"></div>
+      <div class="ai-analysis-card">
+        <div class="ai-analysis-label">AI analysis — your profile</div>
+        <div class="ai-analysis-text" id="r-analysis">—</div>
+      </div>
+      <div id="r-cta" class="cta-card" style="display:none;">
+        <div class="cta-label">Powered by Cortex</div>
+        <div class="cta-headline" id="cta-headline">READY TO LEVEL UP?</div>
+        <div class="cta-body" id="cta-body">Book a 1-on-1 AI strategy session. We'll use Cortex — a custom AI orchestration system — to map exactly where AI can 10x your workflow.</div>
+        <a href="mailto:kyle@youraiiq.com?subject=AI Strategy Session" class="btn-cta">BOOK A SESSION — $497</a>
+      </div>
+      <div class="share-section">
+        <div class="share-label">Share your score</div>
+        <button class="btn-copy-result" onclick="copyShare()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          COPY MY RESULT
+        </button>
+        <div class="copy-confirm" id="copy-confirm"></div>
+        <div class="share-grid">
+          <a class="btn-share-social linkedin" href="#" onclick="shareLinkedIn(); return false;">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LINKEDIN
+          </a>
+          <a class="btn-share-social tiktok" href="#" onclick="shareTikTok(); return false;">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+            TIKTOK
+          </a>
+          <a class="btn-share-social facebook" href="#" onclick="shareFacebook(); return false;">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            FACEBOOK
+          </a>
+          <a class="btn-share-social instagram" href="#" onclick="shareInstagram(); return false;">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            INSTAGRAM
+          </a>
+        </div>
+      </div>
+      <button class="btn-retake" onclick="retryTest()">Retake — new questions</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let questions = [], current = 0, answers = [], startTime, aiResult, userEmail = '';
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function cycle(elId, msgs, interval = 1400) {
+    let i = 0;
+    const el = document.getElementById(elId);
+    return setInterval(() => {
+      i = Math.min(i + 1, msgs.length - 1);
+      el.textContent = msgs[i];
+    }, interval);
+  }
+
+  async function callClaude(system, user, maxTokens = 1800) {
+    const res = await fetch('/api/claude', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: maxTokens,
+        system,
+        messages: [{ role: 'user', content: user }]
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
+    return data.content[0].text;
+  }
+
+  async function startTest() {
+    document.getElementById('intro-err').textContent = '';
+    show('s-generating');
+    const iv = cycle('gen-sub', ['Generating your scenarios...', 'Mixing skill areas...', 'Adding some tricky ones...', 'Almost done...']);
+
+    try {
+      const raw = await callClaude(
+        `You create practical AI skill assessment questions. Respond with ONLY valid JSON — no markdown, no backticks, no explanation whatsoever.`,
+        `Generate 10 practical scenario-based questions that test how well someone USES AI tools in real life. NOT trivia or theory — real situations.
+
+Cover these skill areas (2 questions each):
+- Prompting: Writing effective prompts to get better outputs
+- Tool Selection: Knowing which AI tool to use for which task
+- Output Evaluation: Spotting hallucinations, bad outputs, knowing when to trust AI
+- Workflow: Using AI efficiently in real work — iteration, context, follow-up
+- Limitations: Understanding what AI can't do, privacy, accuracy, when NOT to use it
+
+Return ONLY this JSON:
+{
+  "questions": [
+    {
+      "area": "Prompting",
+      "scenario": "One sentence setting the scene.",
+      "question": "The actual question under 40 words.",
+      "context": "Optional prompt example or detail shown in a callout. Empty string if not needed.",
+      "options": ["Option A", "Option B", "Option C", "Option D"],
+      "answer": 0,
+      "explanation": "Why the correct answer is best. 1-2 sentences, practical."
+    }
+  ]
+}
+
+Rules: answer is 0-based index. Wrong answers must be plausible. Mix easy/medium/hard. Areas must be exactly: Prompting, Tool Selection, Output Evaluation, Workflow, Limitations`
+      );
+      clearInterval(iv);
+      questions = JSON.parse(raw.trim()).questions;
+      current = 0; answers = [];
+      startTime = Date.now();
+      show('s-question');
+      renderQ();
+    } catch (e) {
+      clearInterval(iv);
+      show('s-intro');
+      document.getElementById('intro-err').textContent = 'Could not load questions. Please try again.';
+    }
+  }
+
+  function renderQ() {
+    const q = questions[current];
+    document.getElementById('q-tag').textContent = q.area;
+    document.getElementById('q-num').textContent = String(current+1).padStart(2,'0') + ' / ' + String(questions.length).padStart(2,'0');
+    document.getElementById('prog-fill').style.width = ((current+1)/questions.length*100) + '%';
+    document.getElementById('q-scenario').textContent = q.scenario;
+    document.getElementById('q-text').textContent = q.question;
+    const ctx = document.getElementById('q-context');
+    if (q.context && q.context.trim()) { ctx.textContent = q.context; ctx.style.display = 'block'; }
+    else { ctx.style.display = 'none'; }
+    document.getElementById('q-feedback').textContent = '';
+    document.getElementById('q-feedback').classList.remove('visible');
+    document.getElementById('next-btn').disabled = true;
+    const opts = document.getElementById('q-opts');
+    opts.innerHTML = '';
+    q.options.forEach((o, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt'; btn.textContent = o;
+      btn.onclick = () => pick(i);
+      opts.appendChild(btn);
+    });
+  }
+
+  function pick(idx) {
+    const q = questions[current];
+    document.querySelectorAll('.opt').forEach(b => { b.onclick = null; b.disabled = true; });
+    const btns = document.querySelectorAll('.opt');
+    const correct = idx === q.answer;
+    btns[idx].classList.add(correct ? 'correct' : 'wrong');
+    if (!correct) btns[q.answer].classList.add('correct');
+    const fb = document.getElementById('q-feedback');
+    fb.textContent = q.explanation; fb.classList.add('visible');
+    answers.push({ area: q.area, correct, chosen: q.options[idx], right: q.options[q.answer] });
+    document.getElementById('next-btn').disabled = false;
+  }
+
+  function nextQ() {
+    current++;
+    if (current >= questions.length) { showGate(); } else { renderQ(); }
+  }
+
+  function showGate() {
+    const score = answers.filter(a => a.correct).length;
+    document.getElementById('gate-preview').textContent = Math.round(40 + (score/questions.length)*59);
+    show('s-gate');
+  }
+
+  function submitEmail() {
+    const val = document.getElementById('email-input').value.trim();
+    if (!val || !val.includes('@')) { document.getElementById('gate-err').textContent = 'Enter a valid email to see your results.'; return; }
+    document.getElementById('gate-err').textContent = '';
+    userEmail = val;
+    scoreTest();
+  }
+
+  async function scoreTest() {
+    show('s-scoring');
+    const iv1 = cycle('score-sub', ['Reading your answers...', 'Analyzing your AI skill profile...', 'Writing your personal breakdown...', 'Almost ready...']);
+    const iv2 = cycle('score-label', ['ANALYZING', 'PROFILING', 'WRITING', 'FINISHING']);
+    const score = answers.filter(a => a.correct).length;
+    const elapsed = Math.round((Date.now()-startTime)/1000);
+    const breakdown = answers.map((a,i) => `Q${i+1} [${a.area}]: ${a.correct ? 'Correct' : `Wrong — chose "${a.chosen}", correct was "${a.right}"`}`).join('\n');
+
+    try {
+      const raw = await callClaude(
+        `You score AI skill assessments with sharp, honest, personalized feedback. Respond with ONLY valid JSON — no markdown, no backticks.`,
+        `Someone completed a 10-question practical AI skills test.
+
+Score: ${score}/10
+Time: ${elapsed} seconds
+Results:
+${breakdown}
+
+Return ONLY this JSON:
+{
+  "iq_score": <number 40-99. Scale: 0-3=40-55, 4-5=56-68, 6-7=69-79, 8-9=80-91, 10=92-99>,
+  "label": "<3-5 word punchy title — e.g. 'AI power user', 'Barely scratching the surface', 'Prompt whisperer', 'Flying blind', 'Legitimately dangerous'>",
+  "tagline": "<One sharp honest sentence capturing their result>",
+  "analysis": "<3-4 sentences specific to their actual answers. Name strong/weak areas. Call out patterns. Be direct like a coach.>",
+  "area_scores": { "Prompting": <0-2>, "Tool Selection": <0-2>, "Output Evaluation": <0-2>, "Workflow": <0-2>, "Limitations": <0-2> },
+  "cta_type": "<'low' if score 0-5, 'mid' if 6-7, 'high' if 8-10>"
+}`
+      );
+      clearInterval(iv1); clearInterval(iv2);
+      aiResult = JSON.parse(raw.trim());
+      aiResult.rawScore = score; aiResult.elapsed = elapsed;
+      showResult();
+    } catch(e) {
+      clearInterval(iv1); clearInterval(iv2);
+      const pct = score/questions.length;
+      aiResult = { iq_score: Math.round(40+pct*59), label: pct>=0.8?'AI power user':pct>=0.5?'Getting there':'Barely scratching the surface', tagline: 'Your results have been calculated.', analysis: `You scored ${score} out of ${questions.length} correctly.`, area_scores: {Prompting:0,'Tool Selection':0,'Output Evaluation':0,Workflow:0,Limitations:0}, cta_type: pct<0.6?'low':'mid', rawScore:score, elapsed };
+      showResult();
+    }
+  }
+
+  function showResult() {
+    const r = aiResult;
+    document.getElementById('r-score').textContent = r.iq_score;
+    document.getElementById('r-label').textContent = r.label.toUpperCase();
+    document.getElementById('r-tagline').textContent = r.tagline;
+    document.getElementById('r-analysis').textContent = r.analysis;
+    const areas = ['Prompting','Tool Selection','Output Evaluation','Workflow','Limitations'];
+    const short = ['Prompting','Tools','Evaluation','Workflow','Limits'];
+    document.getElementById('r-breakdown').innerHTML = areas.map((a,i) => `<div class="breakdown-cell"><div class="breakdown-n">${r.area_scores[a]!==undefined?r.area_scores[a]+'/2':'—'}</div><div class="breakdown-l">${short[i]}</div></div>`).join('');
+    const ctaCard = document.getElementById('r-cta');
+    const ctaHeadline = document.getElementById('cta-headline');
+    const ctaBody = document.getElementById('cta-body');
+    if (r.cta_type==='low') { ctaHeadline.textContent="YOU'RE LEAVING A LOT ON THE TABLE."; ctaBody.textContent="Your score shows real gaps costing you time and results right now. Book a 1-on-1 AI strategy session. We'll use Cortex — a custom AI orchestration system — to build a personal AI workflow that fits how you actually work."; }
+    else if (r.cta_type==='mid') { ctaHeadline.textContent="GOOD FOUNDATION. LET'S BUILD ON IT."; ctaBody.textContent="You're using AI, but not at full capacity. A focused strategy session with Cortex will show you exactly where to unlock the next level — specific to your work, your tools, your goals."; }
+    else { ctaHeadline.textContent="YOU KNOW WHAT YOU'RE DOING. LET'S GO DEEPER."; ctaBody.textContent="Strong score. You're already ahead of most people. A Cortex strategy session is where people like you go from productive to genuinely unfair — building systems that compound over time."; }
+    ctaCard.style.display='block';
+    show('s-result');
+  }
+
+  function getShareText() {
+    const r = aiResult;
+    return `I just took the Your AI IQ test — scored ${r.iq_score}/99 and got "${r.label.toUpperCase()}"\n\n"${r.tagline}"\n\nFind out yours → youraiiq.com`;
+  }
+
+  function copyShare() {
+    navigator.clipboard && navigator.clipboard.writeText(getShareText()).then(() => {
+      const el = document.getElementById('copy-confirm');
+      el.textContent = 'Copied! Paste it anywhere.';
+      setTimeout(() => el.textContent='', 3000);
+    });
+  }
+
+  function shareLinkedIn() {
+    const url = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent('https://youraiiq.com') + '&summary=' + encodeURIComponent(getShareText());
+    window.open(url, '_blank', 'width=600,height=500');
+  }
+
+  function shareFacebook() {
+    const url = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent('https://youraiiq.com') + '&quote=' + encodeURIComponent(getShareText());
+    window.open(url, '_blank', 'width=600,height=500');
+  }
+
+  function shareTikTok() {
+    copyShare();
+    const el = document.getElementById('copy-confirm');
+    el.textContent = 'Text copied! Open TikTok and paste in your caption.';
+    setTimeout(() => el.textContent='', 4000);
+  }
+
+  function shareInstagram() {
+    copyShare();
+    const el = document.getElementById('copy-confirm');
+    el.textContent = 'Text copied! Open Instagram and paste in your caption.';
+    setTimeout(() => el.textContent='', 4000);
+  }
+
+  function retryTest() {
+    questions=[]; current=0; answers=[]; aiResult=null; userEmail='';
+    document.getElementById('intro-err').textContent='';
+    document.getElementById('gate-err').textContent='';
+    document.getElementById('email-input').value='';
+    show('s-intro');
+  }
+</script>
+</body>
+</html>
